@@ -12,17 +12,16 @@
         .login-page { padding: 40px 20px; text-align: center; }
         .login-input { width: 80%; padding: 15px; font-size: 20px; text-align: center; border: 2px solid #f1c40f; border-radius: 8px; margin-bottom: 20px; }
         .login-btn { padding: 15px 40px; background: #f1c40f; color: #333; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; width: 80%; }
-        .account-item { background-color: #fef7b2; padding: 25px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-left: 10px solid #f1c40f; font-size: 24px; font-weight: bold; color: #333; }
-        .time-text { font-size: 14px; color: #666; font-weight: normal; }
-        .header { background: #f1c40f; padding: 15px; display: flex; align-items: center; gap: 15px; font-size: 22px; font-weight: bold; }
+        .account-item { background-color: #fef7b2; padding: 22px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-left: 10px solid #f1c40f; font-size: 20px; font-weight: bold; color: #333; }
+        .header { background: #f1c40f; padding: 15px; display: flex; align-items: center; gap: 15px; font-size: 20px; font-weight: bold; }
         .back-btn { background: none; border: none; font-size: 28px; cursor: pointer; }
         .input-area { display: flex; padding: 15px; gap: 10px; background: #fafafa; border-bottom: 1px solid #eee; }
-        .note-input { flex: 1; padding: 12px; font-size: 18px; border: 1px solid #ccc; border-radius: 8px; }
+        .note-input { flex: 1; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
         .add-btn { padding: 12px 25px; background: #2ecc71; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
         .note-list { list-style: none; padding: 0; margin: 0; }
-        .note-item { padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 18px; word-break: break-word; }
-        .del-btn { background: #e74c3c; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-        .status { text-align: center; padding: 15px; font-size: 14px; color: #888; }
+        .note-item { padding: 12px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 15px; word-break: break-word; color: #444; }
+        .del-btn { background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .status { text-align: center; padding: 15px; font-size: 13px; color: #888; }
     </style>
 </head>
 <body>
@@ -30,22 +29,22 @@
 <div id="loginPage" class="login-page">
     <img src="https://cdn-icons-png.flaticon.com/512/552/552791.png" width="80" alt="logo"><br><br>
     <h3>পাসওয়ার্ড দিন</h3>
-    <input type="password" id="passInput" class="login-input" placeholder="7175">
+    <input type="password" id="passInput" class="login-input" placeholder="••••">
     <button class="login-btn" onclick="checkPassword()">খাতা খুলুন</button>
 </div>
 
 <div id="mainPage" class="main-page" style="display: none;">
     <div class="account-item" onclick="openCategory('total', 'মোট হিসাব')">
-        <span>মোট হিসাব</span> <span class="time-text" id="time-total">--:--</span>
+        <span>মোট হিসাব</span>
     </div>
     <div class="account-item" onclick="openCategory('prince', 'প্রিন্সের হিসাব')">
-        <span>প্রিন্সের হিসাব</span> <span class="time-text" id="time-prince">--:--</span>
+        <span>প্রিন্সের হিসাব</span>
     </div>
     <div class="account-item" onclick="openCategory('monirul', 'মনিরুলের হিসাব')">
-        <span>মনিরুলের হিসাব</span> <span class="time-text" id="time-monirul">--:--</span>
+        <span>মনিরুলের হিসাব</span>
     </div>
     <div class="account-item" onclick="openCategory('shanto', 'শান্তর হিসাব')">
-        <span>শান্তর হিসাব</span> <span class="time-text" id="time-shanto">--:--</span>
+        <span>শান্তর হিসাব</span>
     </div>
     <div id="mainStatus" class="status">লোডিং...</div>
 </div>
@@ -65,17 +64,16 @@
 <script>
     // ======= আপনার তথ্য এখানে বসান =======
     const GITHUB_TOKEN = "আপনার_টোকেন_এখানে"; 
-    const REPO_OWNER = "আপনার_ইউজারনেম_এখানে"; 
-    const REPO_NAME = "hisab-v2"; 
+    const REPO_OWNER = "177monirulislam"; 
+    const REPO_NAME = "MSP-Hisab"; 
     // ===================================
 
     const FILE_PATH = "hisab_data.json";
     const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
-    let allData = { total: [], prince: [], monirul: [], shanto: [], times: {} };
+    let allData = { total: [], prince: [], monirul: [], shanto: [] };
     let currentCategory = "";
     let sha = "";
 
-    // PWA সার্ভিস ওয়ার্কার রেজিস্ট্রেশন
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js');
     }
@@ -96,16 +94,9 @@
                 const resData = await response.json();
                 sha = resData.sha;
                 allData = JSON.parse(decodeURIComponent(escape(atob(resData.content))));
-                updateTimesDisplay();
                 document.getElementById('mainStatus').innerText = "সব ঠিক আছে।";
             }
         } catch (e) { console.log("Data error"); }
-    }
-
-    function updateTimesDisplay() {
-        ['total', 'prince', 'monirul', 'shanto'].forEach(cat => {
-            if(allData.times[cat]) document.getElementById(`time-${cat}`).innerText = allData.times[cat];
-        });
     }
 
     function openCategory(category, title) {
@@ -143,15 +134,14 @@
 
     function addNote() {
         const input = document.getElementById('noteInput');
-        if (!input.value.trim()) return;
-        const timeStr = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        const text = input.value.trim();
+        if (!text) return;
         
-        allData[currentCategory].push(`${input.value} (${timeStr})`);
-        allData.times[currentCategory] = timeStr;
+        // সময় ছাড়া শুধুমাত্র হিসাব সেভ হবে
+        allData[currentCategory].push(text);
         
         let name = currentCategory === 'prince' ? 'প্রিন্স' : (currentCategory === 'monirul' ? 'মনিরুল' : 'শান্ত');
-        allData['total'].push(`[${name}] ${input.value} (${timeStr})`);
-        allData.times['total'] = timeStr;
+        allData['total'].push(`[${name}] ${text}`);
 
         renderNotes();
         input.value = "";
@@ -165,4 +155,4 @@
     }
 </script>
 </body>
-</html>
+</html>here
